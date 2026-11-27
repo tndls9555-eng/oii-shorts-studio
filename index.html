@@ -623,10 +623,11 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:7px}
           <button id="ttsSave" class="btn ghost sm block" type="button">설정 저장</button>
           <label class="field" style="margin-top:7px"><span>읽을 텍스트 <em class="muted" style="font-style:normal;font-weight:600">(비우면 선택 자막)</em></span><textarea id="ttsText" rows="2" placeholder="선택 자막을 그대로 쓰거나 직접 입력하세요"></textarea></label>
           <div class="field-row">
-            <button id="ttsPreview" class="btn ghost sm block" type="button" title="기기 기본 음성 1종으로만 미리듣기">▶ 미리듣기</button>
+            <button id="ttsPreview" class="btn ghost sm block" type="button" title="선택한 ElevenLabs 성우의 공식 샘플 목소리 듣기 (크레딧 무료)">🎧 보이스 샘플</button>
             <button id="ttsGen" class="btn primary sm block" type="button" title="ElevenLabs에서 선택한 보이스로 음성 생성">음성 생성</button>
           </div>
-          <p class="hint" id="ttsNote"><b>미리듣기는 기기 기본 음성 1종만 재생</b>되며, 프리셋 목소리는 ElevenLabs [음성 생성]에서 적용됩니다. 키는 이 브라우저(localStorage)에만 저장되고 프로젝트 저장본에는 담기지 않아요.</p>
+          <div id="ttsStatus" class="hint" hidden style="margin-top:6px;padding:7px 9px;border-radius:10px;background:#F7F3FF;border:1px solid #E5DDF5;color:#2B2440"></div>
+          <p class="hint" id="ttsNote"><b>보이스 샘플</b>은 각 성우의 공식 샘플(무료)을 들려주고, <b>음성 생성</b>을 누르면 아래 입력한 텍스트로 나레이션 트랙에 추가됩니다. 키는 이 브라우저(localStorage)에만 저장됩니다.</p>
         </div>
 
         <div class="pane" data-pane="overlay">
@@ -765,16 +766,16 @@ const FONT_LABELS = [
   ['batang','바탕·명조'],['gulim','굴림'],['black','검은고딕'],['round','둥근 고딕'],['mono','고정폭']
 ];
 const TTS_KEY = 'oii-tts-settings-v1';
-const TTS_DEFAULT_VOICE = '21m00Tcm4TlvDq8ikWAM';
+const TTS_DEFAULT_VOICE = 'EXAVITQu4vr4xnSDxMaL';
 const VOICE_PRESETS = [
-  ['21m00Tcm4TlvDq8ikWAM', 'Rachel · 차분한 여성'],
-  ['EXAVITQu4vr4xnSDxMaL', 'Bella · 밝은 여성'],
-  ['MF3mGyEYCl7XYWbV9V6O', 'Elli · 어린 여성'],
-  ['pNInz6obpgDQGcFmaJgB', 'Adam · 낮은 남성'],
-  ['TxGEqnHWrfWFTfGW9XjX', 'Josh · 젊은 남성'],
-  ['ErXwobaYiN019PkySvjV', 'Antoni · 부드러운 남성'],
-  ['onwK4e9ZLuTAKqWW03F9', 'Daniel · 뉴스 앵커'],
-  ['Xb7hH8MSUJpSbSDYk0k2', 'Alice · 또렷한 여성']
+  ['EXAVITQu4vr4xnSDxMaL', 'Sarah · 차분한 여성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/EXAVITQu4vr4xnSDxMaL/01a3e33c-6e99-4ee7-8543-ff2216a32186.mp3'],
+  ['cgSgspJ2msm6clMCkdW9', 'Jessica · 밝은 여성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/cgSgspJ2msm6clMCkdW9/56a97bf8-b69b-448f-846c-c3a11683d45a.mp3'],
+  ['Xb7hH8MSUJpSbSDYk0k2', 'Alice · 또렷한 여성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/Xb7hH8MSUJpSbSDYk0k2/d10f7534-11f6-41fe-a012-2de1e482d336.mp3'],
+  ['XrExE9yKIg1WjnnlVkGX', 'Matilda · 전문적 여성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/XrExE9yKIg1WjnnlVkGX/b930e18d-6b4d-466e-bab2-0ae97c6d8535.mp3'],
+  ['TX3LPaxmHKxFdv7VOQHJ', 'Liam · 활기찬 남성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/TX3LPaxmHKxFdv7VOQHJ/63148076-6363-42db-aea8-31424308b92c.mp3'],
+  ['bIHbv24MWmeRgasZH58o', 'Will · 편안한 젊은 남성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/bIHbv24MWmeRgasZH58o/8caf8f3d-ad29-4980-af41-53f20c72d7a4.mp3'],
+  ['cjVigY5qzO86Huf0OWal', 'Eric · 신뢰감 남성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/cjVigY5qzO86Huf0OWal/d098fda0-6456-4030-b3d8-63aa048c9070.mp3'],
+  ['CwhRBWXzGAHq8TQ4Fs17', 'Roger · 캐주얼 남성', 'https://storage.googleapis.com/eleven-public-prod/premade/voices/CwhRBWXzGAHq8TQ4Fs17/58ee3ff5-f6f2-4628-93b8-e38eb31806b0.mp3']
 ];
 let ttsSettings = { key: '', voice: TTS_DEFAULT_VOICE };
 function loadTTSSettings(){
@@ -2289,8 +2290,15 @@ function play(){
   state.playing = true;
   playWall = 0;
   updatePlayBtn();
-  startBgm(state.current);
-  startNarration(state.current);
+  const ac = ensureAudio();
+  if(ac && ac.state === 'suspended'){
+    ac.resume().then(function(){
+      if(state.playing){ startBgm(state.current); startNarration(state.current); }
+    }).catch(function(){});
+  } else {
+    startBgm(state.current);
+    startNarration(state.current);
+  }
   rafId = requestAnimationFrame(tick);
 }
 function pause(){
@@ -3512,36 +3520,70 @@ function ttsTextOf(){
   return { text: txt, cap: cap };
 }
 
-function previewTTS(){
+let ttsSampleAudio = null;
+let lastTTSBlobUrl = '';
+
+function setTTSStatus(html, isErr){
+  const box = $('ttsStatus');
+  if(!box) return;
+  if(!html){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.style.background = isErr ? '#FDECEA' : '#F7F3FF';
+  box.style.borderColor = isErr ? '#F5C2BC' : '#E5DDF5';
+  box.style.color = isErr ? '#9B2C24' : '#2B2440';
+  box.innerHTML = html;
+}
+
+async function previewTTS(){
+  const vidEl = $('ttsVoiceId'), pEl = $('ttsVoicePreset');
+  const voice = (vidEl && vidEl.value.trim()) || (pEl && pEl.value) || ttsSettings.voice || TTS_DEFAULT_VOICE;
+  let sampleUrl = '';
+  for(const p of VOICE_PRESETS){ if(p[0] === voice && p[2]) sampleUrl = p[2]; }
+  if(!sampleUrl && ttsSettings.key){
+    try{
+      const r = await fetch('https://api.elevenlabs.io/v1/voices/' + encodeURIComponent(voice), {
+        headers: { 'xi-api-key': ttsSettings.key }
+      });
+      if(r.ok){
+        const d = await r.json();
+        if(d && d.preview_url) sampleUrl = d.preview_url;
+      }
+    }catch(e){ }
+  }
+  if(sampleUrl){
+    try{
+      if(ttsSampleAudio){ ttsSampleAudio.pause(); ttsSampleAudio = null; }
+      ttsSampleAudio = new Audio(sampleUrl);
+      await ttsSampleAudio.play();
+      let label = voice;
+      for(const p of VOICE_PRESETS){ if(p[0] === voice) label = p[1]; }
+      setTTSStatus('🎧 <b>' + esc(label) + '</b> 샘플 재생 중 (무료)', false);
+      return;
+    }catch(e){ }
+  }
   const t = ttsTextOf();
-  if(!t.text){ toast('읽을 텍스트가 없어요 · 자막을 선택하거나 직접 입력하세요'); return; }
   const synth = window.speechSynthesis;
-  if(!synth || typeof SpeechSynthesisUtterance === 'undefined'){
-    toast('이 브라우저는 기본 음성을 지원하지 않아요');
-    return;
+  if(t.text && synth && typeof SpeechSynthesisUtterance !== 'undefined'){
+    try{
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(t.text);
+      u.lang = 'ko-KR';
+      synth.speak(u);
+      setTTSStatus('샘플 URL을 불러오지 못해 기기 기본 음성으로 재생했어요', false);
+      return;
+    }catch(e){ }
   }
-  try{
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(t.text);
-    u.lang = 'ko-KR';
-    u.rate = 1;
-    u.pitch = 1;
-    let voices = [];
-    try{ voices = synth.getVoices() || []; }catch(e){ voices = []; }
-    for(const v of voices){
-      if(/^ko/i.test(v.lang || '')){ u.voice = v; break; }
-    }
-    synth.speak(u);
-    toast('미리듣기는 기기 기본 음성 1종만 재생됩니다 · 프리셋 목소리는 ElevenLabs [음성 생성]에서 적용됩니다');
-  }catch(e){
-    toast('미리듣기를 시작하지 못했어요');
-  }
+  toast('샘플을 재생하지 못했어요 · 네트워크 연결을 확인하세요');
 }
 
 let ttsBusy = false;
 async function generateTTS(){
   const t = ttsTextOf();
-  if(!t.text){ toast('읽을 텍스트가 없어요 · 자막을 선택하거나 직접 입력하세요'); return; }
+  if(!t.text){
+    setTTSStatus('읽을 텍스트가 없어요. 자막을 선택하거나 위 칸에 직접 입력해 주세요.', true);
+    toast('읽을 텍스트가 없어요 · 자막을 선택하거나 직접 입력하세요');
+    return;
+  }
   /* UI에 방금 입력/선택한 값을 우선 읽고 설정에 반영한다 */
   const kEl = $('ttsKey'), vEl = $('ttsVoiceId'), pEl = $('ttsVoicePreset');
   if(kEl){
@@ -3554,6 +3596,7 @@ async function generateTTS(){
   if(voice !== ttsSettings.voice){ ttsSettings.voice = voice; saveTTSSettings(); }
   if(!ttsSettings.key){
     openDrawer('tts', '텍스트→음성');
+    setTTSStatus('ElevenLabs API 키를 먼저 입력해 주세요.', true);
     toast('ElevenLabs API 키를 먼저 입력해 주세요');
     return;
   }
@@ -3562,6 +3605,7 @@ async function generateTTS(){
   const btn = $('ttsGen');
   const label = btn ? btn.textContent : '';
   if(btn){ btn.disabled = true; btn.textContent = '생성 중…'; }
+  setTTSStatus('ElevenLabs에서 음성을 생성하고 있어요…', false);
   try{
     const url = 'https://api.elevenlabs.io/v1/text-to-speech/' + encodeURIComponent(ttsSettings.voice);
     const res = await fetch(url, {
@@ -3585,17 +3629,33 @@ async function generateTTS(){
       throw new Error(msg);
     }
     const blob = await res.blob();
+    if(lastTTSBlobUrl){ try{ URL.revokeObjectURL(lastTTSBlobUrl); }catch(e){} }
+    lastTTSBlobUrl = URL.createObjectURL(blob);
     const start = t.cap ? t.cap.start : state.current;
     const ok = await addNarrationBlob(blob, 'TTS · ' + t.text.slice(0, 12), start);
     if(ok){
       const v = state.narrations[state.narrations.length - 1];
       if(v){ state.sel = { type: 'voice', id: v.id }; }
-      openMenu('audio');
       refreshAll();
+      renderTimeline();
+      const durTxt = v ? ((v.end - v.start).toFixed(1) + 's') : '';
+      setTTSStatus('✅ 나레이션 트랙에 추가됐어요 (' + durTxt + ') · <button type="button" id="ttsPlayLast" class="btn ghost sm" style="padding:2px 8px;font-size:11px">▶ 방금 만든 음성 듣기</button>', false);
+      const pb = $('ttsPlayLast');
+      if(pb) pb.addEventListener('click', function(){
+        try{
+          if(ttsSampleAudio){ ttsSampleAudio.pause(); }
+          ttsSampleAudio = new Audio(lastTTSBlobUrl);
+          ttsSampleAudio.play();
+        }catch(e){}
+      });
       toast('나레이션으로 넣었어요 · 타임라인에서 위치를 옮길 수 있어요');
+    } else {
+      setTTSStatus('음성 파일은 받았지만 브라우저 오디오 디코딩에 실패했어요.', true);
     }
   }catch(e){
     const m = e && e.message ? e.message : '음성 생성 실패';
+    const isNet = /failed to fetch|network|cors/i.test(m);
+    setTTSStatus('❌ ' + esc(m) + (isNet ? ' (로컬 파일 content:// 대신 https:// 주소에서 실행해 보세요)' : ''), true);
     toast(m + ' · MP3를 받아 ＋ 나레이션 파일로 추가할 수 있어요');
   }finally{
     ttsBusy = false;
