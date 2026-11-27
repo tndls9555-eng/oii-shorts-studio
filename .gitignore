@@ -1,0 +1,5 @@
+deploy.sh
+inject_meta.py
+notes.md
+*.orig.html
+-*

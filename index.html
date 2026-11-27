@@ -10,6 +10,7 @@
 <title>오이 자막 스튜디오 · 숏폼 편집</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 :root{
   --bg:#FAF8FF; --bg2:#F4F0FA; --card:#FFFFFF; --line:#E5DDF5; --line2:#EFEAF9;
   --purple:#8B6CE8; --purple-d:#7C5CE0; --purple-h:#6D4CD4; --tint:#EDE8FC; --tint2:#F7F3FF;
@@ -149,11 +150,11 @@ body{
 .tl-title{font-size:11.5px;font-weight:800;color:#4A3F6B}
 .tl-hint{font-size:9.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0 -2px}
-.tl-inner{position:relative;height:170px;min-width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tl-inner{position:relative;height:160px;min-width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ruler{position:relative;height:16px;border-bottom:1px solid var(--line2)}
 .ruler .tick{position:absolute;top:0;bottom:0;border-left:1px solid #E6DFF5;font-size:9px;color:#ABA2C4;padding-left:3px;line-height:16px;font-variant-numeric:tabular-nums}
 .track{position:relative}
-.track.clips{height:40px;margin-top:5px;background:var(--bg2);border-radius:10px}
+.track.clips{height:38px;margin-top:5px;background:var(--bg2);border-radius:10px}
 .clip-block{
   position:absolute;top:0;height:100%;border-radius:9px;overflow:hidden;border:1.6px solid transparent;
   background:#E9E2F9 center/cover no-repeat;cursor:pointer;
@@ -175,17 +176,17 @@ body{
   content:'';position:absolute;left:calc(50% - 3px);top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid #6D4CD4;
   z-index:1;
 }
-.track.ovl{height:28px;margin-top:4px;background:linear-gradient(180deg,#F0FBFA,#E8F7F5);border-radius:8px}
-.track.ov{height:70px;margin-top:3px}
+.track.ovl{height:26px;margin-top:4px;background:linear-gradient(180deg,#F0FBFA,#E8F7F5);border-radius:8px}
+.track.ov{height:68px;margin-top:3px}
 .bar{
   position:absolute;height:16px;border-radius:6px;font-size:9px;line-height:16px;color:#fff;font-weight:700;
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 4px;touch-action:none;cursor:grab;
 }
 .bar.cap{top:0;background:linear-gradient(90deg,#BCA8FF,#8B6CE8)}
-.bar.stk{top:18px;background:#D8CBFB;color:#5B4A8F}
-.bar.bgm{top:36px;background:linear-gradient(90deg,#FFE3B4,#F2B45C);color:#6B4410}
-.bar.vo{top:54px;background:#F7F3FF;border:1px solid #C6B4FF;color:#5C48A6}
-.bar.ovl{top:2px;height:24px;line-height:24px;background:linear-gradient(90deg,#8FE3DA,#27B7AA);color:#0B4741}
+.bar.stk{top:17px;background:#D8CBFB;color:#5B4A8F}
+.bar.bgm{top:34px;background:linear-gradient(90deg,#FFE3B4,#F2B45C);color:#6B4410}
+.bar.vo{top:51px;background:#F7F3FF;border:1px solid #C6B4FF;color:#5C48A6}
+.bar.ovl{top:1px;height:24px;line-height:24px;background:linear-gradient(90deg,#8FE3DA,#27B7AA);color:#0B4741}
 .bar.ovl.video::after{content:'▶';margin-left:3px;font-size:7px;opacity:.85}
 .bar.on{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(139,108,232,.5);z-index:3}
 .bar .h{position:absolute;top:0;bottom:0;width:10px;background:rgba(255,255,255,.45);cursor:ew-resize;z-index:2}
@@ -204,7 +205,7 @@ body{
   z-index:46;min-height:48px;
 }
 .tabs{overflow:visible}
-.menu-row{display:grid;grid-template-columns:repeat(6,1fr);gap:1px}
+.menu-row{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;height:44px}
 .menu-row[hidden]{display:none}
 .menu-row button{
   border:0;background:transparent;border-radius:11px;padding:4px 1px;font:inherit;font-size:9.5px;
@@ -243,8 +244,8 @@ body{
   box-shadow:0 -8px 24px rgba(90,60,180,.12);
   transition:height .2s ease;
 }
-.sheet.open{height:176px}
-@media (max-height:720px){ .sheet.open{height:152px} }
+.sheet.open{height:158px}
+@media (max-height:740px){ .sheet.open{height:140px} }
 .sheet-inner{display:flex;flex-direction:column;height:100%;min-height:0}
 .sheet-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 11px 4px;border-bottom:1px solid var(--line2)}
 .sheet-head strong{font-size:11.5px;color:#4A3F6B;display:flex;align-items:center;gap:5px}
@@ -305,6 +306,8 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:7px}
 .chip:active{background:var(--tint)}
 .chip.on{background:var(--tint);border-color:#C6B4FF;color:var(--purple-h)}
 .info-card{background:var(--tint2);border:1px solid var(--line);border-radius:11px;padding:8px 9px;font-size:11px;color:var(--ink2);display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.info-card.on{border-color:#C6B4FF;background:#fff;box-shadow:0 0 0 2px rgba(139,108,232,.14);cursor:pointer}
+#bgmInfo{cursor:pointer}
 .info-card b{color:#4A3F6B;font-weight:700}
 .tts-box{border:1px dashed #D8CBFB;background:#FBFAFF;border-radius:13px;padding:9px;margin-top:9px}
 .tts-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#5C48A6}
@@ -617,10 +620,10 @@ input[type=color]::-moz-color-swatch{border:0;border-radius:7px}
           <button id="ttsSave" class="btn ghost sm block" type="button">설정 저장</button>
           <label class="field" style="margin-top:7px"><span>읽을 텍스트 <em class="muted" style="font-style:normal;font-weight:600">(비우면 선택 자막)</em></span><textarea id="ttsText" rows="2" placeholder="선택 자막을 그대로 쓰거나 직접 입력하세요"></textarea></label>
           <div class="field-row">
-            <button id="ttsPreview" class="btn ghost sm block" type="button">▶ 미리듣기</button>
-            <button id="ttsGen" class="btn primary sm block" type="button">음성 생성</button>
+            <button id="ttsPreview" class="btn ghost sm block" type="button" title="기기 기본 음성 1종으로만 미리듣기">▶ 미리듣기</button>
+            <button id="ttsGen" class="btn primary sm block" type="button" title="ElevenLabs에서 선택한 보이스로 음성 생성">음성 생성</button>
           </div>
-          <p class="hint" id="ttsNote">키는 이 브라우저(localStorage)에만 저장되고 프로젝트 저장본에는 담기지 않아요. 기본 음성 미리듣기는 저장에 쓰이지 않고, 생성한 음성은 나레이션 클립으로 타임라인에 들어갑니다.</p>
+          <p class="hint" id="ttsNote"><b>미리듣기는 기기 기본 음성 1종만 재생</b>되며, 프리셋 목소리는 ElevenLabs [음성 생성]에서 적용됩니다. 키는 이 브라우저(localStorage)에만 저장되고 프로젝트 저장본에는 담기지 않아요.</p>
         </div>
 
         <div class="pane" data-pane="overlay">
@@ -1206,7 +1209,9 @@ function restoreSnap(snap){
     state.stickers = snap.stickers.map(function(s){ return Object.assign({}, s); });
     state.overlays = (snap.overlays || []).map(function(o){
       const c = copyOverlay(o);
-      c._hasMedia = overlayMedia.has(c.id);
+      const rec = overlayMedia.get(c.id);
+      c._hasMedia = !!rec;
+      if(rec && rec.el && rec.kind === 'video') c.srcDur = rec.el.duration || 0;
       return c;
     });
     state.narrations = snap.narrations.map(function(v){
@@ -1614,6 +1619,7 @@ function clampOverlays(){
     }
   }
   if(state.bgm){
+    if(total > 0) state.bgm.start = clamp(state.bgm.start || 0, 0, Math.max(0, total - 0.2));
     if(!(state.bgm.end > state.bgm.start)) state.bgm.end = state.bgm.start + Math.max(0.5, (state.bgm.buffer && state.bgm.buffer.duration) || 1);
     if(total > 0) state.bgm.end = Math.min(state.bgm.end, Math.max(state.bgm.start + 0.2, total));
   }
@@ -2202,6 +2208,13 @@ function startBarDrag(e, bar){
       item.end = type === 'bgm' ? Math.min(ns + len, Math.max(ns + minLen, total)) : ns + len;
     } else if(handle === 'l'){
       item.start = clamp(s0 + dt, 0, e0 - minLen);
+      if(type === 'voice'){
+        const off0 = item.offset || 0;
+        item.offset = Math.max(0, off0 + (item.start - s0));
+      } else if(type === 'overlay' && item.kind === 'video'){
+        const ip = Math.max(0, (item.inPoint || 0) + (item.start - s0));
+        item.inPoint = Math.min(ip, Math.max(0, (item.srcDur || 1e9) - 0.2));
+      }
     } else {
       const hardMax = type === 'bgm' ? Math.max(total, (item.start || 0) + minLen) : total;
       item.end = clamp(e0 + dt, (item.start || 0) + minLen, hardMax);
@@ -2555,12 +2568,12 @@ const DRAWER_TITLES = {
 function renderMenu(){
   const row = $('menuRow'), sub = $('subRow'), box = $('subBtns');
   if(!row || !sub || !box) return;
-  const m = menu && MENUS[menu] ? MENUS[menu] : null;
+  const m = menu && MENUS[menu] && MENUS[menu].items.length ? MENUS[menu] : null;
   row.hidden = !!m;
   sub.hidden = !m;
   const btns = document.querySelectorAll('.menu-row button');
   for(let i = 0; i < btns.length; i++) btns[i].classList.toggle('active', !!menu && btns[i].dataset.tab === menu);
-  if(!m) return;
+  if(!m){ box.innerHTML = ''; return; }
   let h = '';
   for(const it of m.items){
     h += '<button class="subbtn" type="button" data-sub="' + it[0] + '"><i>' + it[1] + '</i><span>' + it[2] + '</span></button>';
@@ -2649,7 +2662,10 @@ function selectItem(type, id, opts){
   if(type === 'caption') openMenu('text');
   else if(type === 'sticker' || type === 'overlay') openMenu('overlay');
   else if(type === 'voice' || type === 'bgm') openMenu('audio');
-  else if(type === 'clip') openMenu('edit');
+  else if(type === 'clip'){
+    openMenu('edit');
+    if(state.drawer && state.drawer !== 'fpreset' && state.drawer !== 'length' && state.drawer !== 'canvas') closeDrawer();
+  }
   if(state.drawer){
     const want = type === 'caption' ? 'caption' : (type === 'overlay' ? 'overlay' : ((type === 'voice' || type === 'bgm') ? 'audio' : (type === 'sticker' ? 'sticker' : null)));
     if(want && want !== state.drawer) openDrawer(want);
@@ -3527,7 +3543,10 @@ async function generateTTS(){
   if(!t.text){ toast('읽을 텍스트가 없어요 · 자막을 선택하거나 직접 입력하세요'); return; }
   /* UI에 방금 입력/선택한 값을 우선 읽고 설정에 반영한다 */
   const kEl = $('ttsKey'), vEl = $('ttsVoiceId'), pEl = $('ttsVoicePreset');
-  if(kEl) ttsSettings.key = String(kEl.value || '').trim() || ttsSettings.key;
+  if(kEl){
+    const typedKey = String(kEl.value || '').trim();
+    if(typedKey){ ttsSettings.key = typedKey; saveTTSSettings(); }
+  }
   let voice = vEl ? String(vEl.value || '').trim() : '';
   if(!voice && pEl && pEl.value) voice = String(pEl.value);
   if(!voice) voice = ttsSettings.voice || TTS_DEFAULT_VOICE;
@@ -3774,6 +3793,7 @@ function bindPanels(){
     if(state.bgm) state.bgm.volume = v;
     const l = $('bgmVolVal'); if(l) l.textContent = String(Math.round(v * 100));
     if(bgmNode && bgmNode.gain) bgmNode.gain.gain.value = v;
+    renderMediaPane();
     scheduleSave();
     commitSoon();
   });
@@ -3872,7 +3892,7 @@ function bindPanels(){
     o.muted = !!this.checked;
     syncOverlayVideos(state.current, state.playing);
     scheduleSave(); commit();
-    toast(o.muted ? '오버레이 소리를 찾습니다' : '오버레이 소리를 켰습니다');
+    toast(o.muted ? '오버레이 소리를 껐습니다' : '오버레이 소리를 켰습니다');
   });
   on('ovVol', 'input', function(){
     const o = selOverlay(); if(!o) return;
@@ -4711,10 +4731,15 @@ function bindGlobal(){
     if(meta && (e.key === 'y' || e.key === 'Y')){ e.preventDefault(); redo(); return; }
     if(e.code === 'Space' || e.key === ' '){ e.preventDefault(); togglePlay(); return; }
     if(e.key === 'Delete' || e.key === 'Backspace'){
-      const c = selCaption(), s = selSticker(), o = selOverlay();
+      const c = selCaption(), s = selSticker(), o = selOverlay(), a = selAudioItem();
       if(c){ e.preventDefault(); deleteCaption(c.id); }
       else if(s){ e.preventDefault(); deleteSticker(s.id); }
       else if(o){ e.preventDefault(); deleteOverlay(o.id); }
+      else if(a){
+        e.preventDefault();
+        if(state.sel && state.sel.type === 'bgm') deleteBgm();
+        else deleteVoice(a.id);
+      }
       return;
     }
     if(e.key === 'ArrowRight'){ e.preventDefault(); pause(); setCurrent(state.current + (e.shiftKey ? 1 : 0.1)); }
